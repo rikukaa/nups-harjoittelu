@@ -171,7 +171,6 @@
       <div class="section-title" id="current-title">Tämän viikon harjoitus</div>
       <div id="current-week"></div>
       <div id="past-weeks"></div>
-      <div id="player-kaudet"></div>
     </div>
   </div>
 
@@ -440,10 +439,7 @@ window.selectFromDropdown = async () => {
   try {
     await Promise.all([loadViikot(), loadSettings()]);
     const p=players.find(x=>x.id===id);
-    if(p){
-      p._merk=await loadMerkinnat(id);
-      try { const s=await getDocs(col('players',id,'kaudet')); p._kaudet=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||'').localeCompare(a.date||'')); } catch(e){ p._kaudet=[]; }
-    }
+    if(p) p._merk=await loadMerkinnat(id);
   } catch(e){ showErr('err-player','Lataus epäonnistui: '+e.message); return; }
   document.getElementById('player-select-screen').style.display='none';
   document.getElementById('player-app').style.display='block';
@@ -496,11 +492,6 @@ function renderPlayerApp() {
       }).join('')
     : '';
 
-  // Aiemmat kaudet
-  const k=p._kaudet||[];
-  document.getElementById('player-kaudet').innerHTML = k.length
-    ? `<div class="section-title" style="margin-top:1.25rem">Aiemmat kaudet</div><div class="card">${k.map(x=>`<div class="history-row"><span style="font-weight:600;color:var(--ink)">${esc(x.nimi||'Kausi')}</span><span>${kausiTulos(x)}</span></div>`).join('')}</div>`
-    : '';
 }
 
 function kausiTulos(x){
