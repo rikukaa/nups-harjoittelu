@@ -35,22 +35,32 @@
     /* CARDS */
     .card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.25rem;margin-bottom:10px;transition:border-color .15s}
     .card.done{border-left:3px solid var(--red)}
+    .week-pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase;background:#f1f3f6;color:var(--ink);border:1px solid var(--border)}
+    .week-pill.now{background:var(--ink);color:#fff;border-color:var(--ink)}
 
-    /* CATEGORY PILL */
-    .cat-pill{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;display:inline-block;margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase;background:#f1f3f6;color:var(--ink);border:1px solid var(--border)}
-
-    /* HARJOITE */
-    .ch-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:var(--ink);margin:2px 0}
-    .ch-desc{font-size:13px;color:var(--ink2);line-height:1.4;white-space:pre-line}
-    .ch-meta{font-size:11px;font-weight:600;color:var(--ink2);margin-top:6px}
-    .vid-link{font-size:12px;color:var(--ink2);display:inline-flex;align-items:center;gap:4px;margin-top:5px;text-decoration:underline}
+    /* VIIKKOHARJOITE */
+    .ch-title{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:700;color:var(--ink);margin:2px 0 6px}
+    .ch-desc{font-size:14px;color:var(--ink);line-height:1.5;white-space:pre-line}
+    .videos{display:flex;flex-direction:column;gap:4px;margin-top:10px}
+    .vid-link{font-size:13px;color:var(--ink2);display:inline-flex;align-items:center;gap:6px;text-decoration:underline}
     .vid-link:hover{color:var(--ink)}
-    .count-pill{font-size:11px;font-weight:600;padding:2px 8px;border-radius:20px;background:#f1f3f6;color:var(--ink2);border:1px solid var(--border);white-space:nowrap}
+    .empty-week{font-size:13px;color:var(--ink2);text-align:center;padding:1.5rem 1rem}
+
+    /* AIEMMAT VIIKOT */
+    details.past{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden}
+    details.past.done{border-left:3px solid var(--red)}
+    details.past summary{list-style:none;cursor:pointer;padding:11px 14px;display:flex;align-items:center;gap:10px}
+    details.past summary::-webkit-details-marker{display:none}
+    .past-week{font-size:11px;font-weight:700;color:var(--ink2);width:46px;flex-shrink:0;text-transform:uppercase;letter-spacing:.03em}
+    .past-title{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .past-status{font-size:12px;font-weight:700;color:var(--red);white-space:nowrap}
+    .past-status.no{color:var(--ink3);font-weight:500}
+    .past-body{padding:0 14px 14px;border-top:1px solid var(--border);padding-top:12px}
 
     /* BUTTONS – mark-btn on ainoa punainen */
-    .mark-btn{margin-top:10px;width:100%;padding:11px;font-family:'Barlow',sans-serif;font-size:14px;font-weight:700;background:var(--red);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;transition:background .15s;letter-spacing:.02em}
+    .mark-btn{margin-top:14px;width:100%;padding:12px;font-family:'Barlow',sans-serif;font-size:15px;font-weight:700;background:var(--red);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;transition:background .15s;letter-spacing:.02em}
     .mark-btn:hover{background:var(--red-dark)}
-    .done-bar{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;background:var(--red-dim);border:1px solid var(--red-border);border-radius:var(--radius-sm);font-size:13px;font-weight:700;color:var(--red)}
+    .done-bar{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--red-dim);border:1px solid var(--red-border);border-radius:var(--radius-sm);font-size:14px;font-weight:700;color:var(--red)}
     .undo-link{font-size:12px;font-weight:500;color:var(--ink2);background:none;border:none;text-decoration:underline;cursor:pointer}
     .add-btn{width:100%;padding:9px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;background:var(--ink);color:#fff;border:none;border-radius:var(--radius-sm);cursor:pointer;margin-top:4px;transition:background .15s}
     .add-btn:hover{background:#2d3340}
@@ -68,17 +78,13 @@
     .avatar{width:34px;height:34px;border-radius:50%;background:#e8eaed;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:800;color:var(--ink);flex-shrink:0}
     .level-badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:20px;background:#f1f3f6;color:var(--ink2);border:1px solid var(--border);white-space:nowrap}
 
-    /* FILTER BAR */
-    .filter-bar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1rem}
-    .filter-btn{font-size:11px;font-weight:600;padding:4px 11px;border:1px solid var(--border);border-radius:20px;background:var(--bg2);cursor:pointer;color:var(--ink2);transition:all .12s}
-    .filter-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-    .filter-btn:hover:not(.active){border-color:#9ca3af;color:var(--ink)}
-
     /* FORMS */
     select,input[type=text],input[type=password],textarea{width:100%;margin-bottom:8px;font-size:13px;padding:8px 10px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg2);color:var(--ink);font-family:'Barlow',sans-serif;transition:border-color .15s}
     select:focus,input:focus,textarea:focus{outline:none;border-color:#9ca3af}
     textarea{height:70px;resize:vertical}
+    textarea.tall{height:130px}
     .form-label{font-size:11px;font-weight:700;color:var(--ink2);margin-bottom:4px;display:block;letter-spacing:.04em;text-transform:uppercase}
+    .form-hint{font-size:11px;color:var(--ink3);margin:-4px 0 8px}
     .section-title{font-size:10px;font-weight:700;color:var(--ink2);letter-spacing:.09em;text-transform:uppercase;margin-bottom:8px}
     .history-row{font-size:12px;padding:6px 0;border-bottom:1px solid var(--border);color:var(--ink2);display:flex;justify-content:space-between;gap:8px}
     .history-row:last-child{border-bottom:none}
@@ -95,27 +101,21 @@
     .confirm-yes{padding:4px 12px;font-size:12px;font-weight:700;background:#9f1239;color:white;border:none;border-radius:6px;cursor:pointer}
     .confirm-no{padding:4px 12px;font-size:12px;font-weight:500;background:#eee;color:#555;border:none;border-radius:6px;cursor:pointer}
 
-    /* PROFILE MODAL */
-    .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;z-index:998;opacity:0;transition:opacity .25s;pointer-events:none}
-    .modal-overlay.show{opacity:1;pointer-events:auto}
-    .modal-box{background:#fff;border:1px solid var(--border);border-radius:16px 16px 0 0;padding:1.25rem;width:100%;max-width:520px;max-height:85vh;overflow-y:auto;transform:translateY(100%);transition:transform .3s cubic-bezier(.4,0,.2,1)}
-    .modal-overlay.show .modal-box{transform:translateY(0)}
-    .modal-title{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--ink);margin-bottom:1rem}
-
-    /* EDIT FORM */
+    /* EDIT / COACH */
     .edit-form{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;margin-top:8px;display:none}
     .edit-btn{font-size:11px;font-weight:600;padding:3px 9px;border:1px solid var(--border);border-radius:20px;background:#fff;color:var(--ink2);cursor:pointer;white-space:nowrap;flex-shrink:0}
     .edit-btn:hover{background:var(--bg3);color:var(--ink)}
     .save-btn{padding:5px 14px;font-size:12px;font-weight:700;background:var(--ink);color:#fff;border:none;border-radius:6px;cursor:pointer;margin-right:6px}
     .cancel-btn{padding:5px 12px;font-size:12px;font-weight:500;background:#eee;color:#555;border:none;border-radius:6px;cursor:pointer}
+    .who-box{display:none;font-size:12px;color:var(--ink2);background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;margin-top:6px;line-height:1.5}
+    .who-box b{color:var(--ink);font-weight:600}
+    .old-season{opacity:.55}
 
     /* MISC BUTTONS */
     .overview-btn{width:100%;padding:9px;font-family:'Barlow',sans-serif;font-size:13px;font-weight:500;background:#fff;color:var(--ink2);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;transition:all .12s}
     .overview-btn:hover{border-color:#9ca3af;color:var(--ink)}
     .vaihda-btn{font-size:12px;font-weight:500;padding:4px 11px;border:1px solid var(--border);border-radius:20px;background:#fff;cursor:pointer;color:var(--ink2)}
     .vaihda-btn:hover{border-color:#9ca3af}
-    .profiili-btn{font-size:12px;font-weight:600;padding:4px 11px;border:1px solid var(--border);border-radius:20px;background:#fff;cursor:pointer;color:var(--ink)}
-    .profiili-btn:hover{background:var(--bg3)}
 
     /* ACCORDION */
     .accordion-btn{width:100%;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-family:'Barlow',sans-serif;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px;transition:border-color .15s}
@@ -152,7 +152,7 @@
     <div id="player-select-screen">
       <div class="section-title" style="margin-bottom:10px">Valitse pelaaja</div>
       <select id="player-dropdown" style="margin-bottom:10px"><option value="">– Valitse pelaaja –</option></select>
-      <button onclick="selectFromDropdown()" class="add-btn" style="margin-bottom:10px">Merkitse harjoituksia →</button>
+      <button onclick="selectFromDropdown()" class="add-btn" style="margin-bottom:10px">Viikon harjoitus →</button>
       <button onclick="toggleOverview()" class="overview-btn" id="overview-toggle-btn">📊 Kokonaistilanne</button>
       <div id="overview-panel" style="display:none;margin-top:1rem">
         <div class="section-title" style="margin-bottom:8px">Kokonaistilanne</div>
@@ -166,11 +166,12 @@
           <div id="p-name" style="font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;color:var(--ink)"></div>
           <div id="p-stats" style="font-size:12px;color:var(--ink2);margin-top:1px"></div>
         </div>
-        <button onclick="openProfile()" class="profiili-btn">Profiili</button>
         <button onclick="logOut()" class="vaihda-btn">Poistu</button>
       </div>
-      <div class="filter-bar" id="cat-filters"></div>
-      <div id="harjoite-list"></div>
+      <div class="section-title" id="current-title">Tämän viikon harjoitus</div>
+      <div id="current-week"></div>
+      <div id="past-weeks"></div>
+      <div id="player-kaudet"></div>
     </div>
   </div>
 
@@ -190,16 +191,18 @@
       <div class="section-title">Yhteenveto</div>
       <div class="stat-grid" id="coach-stats"></div>
 
-      <button class="accordion-btn" onclick="toggleAccordion('acc-harjoitteet')"><span>Harjoitteet</span><span class="acc-count" id="acc-harjoitteet-count"></span><span class="acc-arrow">▾</span></button>
-      <div class="accordion-body" id="acc-harjoitteet">
-        <div id="coach-harjoite-list" style="margin-bottom:10px"><div class="loading">Ladataan...</div></div>
+      <button class="accordion-btn" onclick="toggleAccordion('acc-viikot')"><span>Viikkoharjoitukset</span><span class="acc-count" id="acc-viikot-count"></span><span class="acc-arrow">▾</span></button>
+      <div class="accordion-body" id="acc-viikot">
+        <div id="coach-viikko-list" style="margin-bottom:10px"><div class="loading">Ladataan...</div></div>
         <div style="border-top:1px solid var(--border);padding-top:10px;margin-top:4px">
-          <label class="form-label">Nimi</label><input type="text" id="new-title" placeholder="esim. Seinäsyötöt 10 min" />
-          <label class="form-label">Ohje</label><textarea id="new-desc" placeholder="Mitä tehdään, kuinka kauan / monta toistoa..."></textarea>
-          <label class="form-label">Kategoria</label>
-          <select id="new-cat"></select>
-          <label class="form-label">YouTube-linkki (valinnainen)</label><input type="text" id="new-video" placeholder="https://youtube.com/..." />
-          <button class="add-btn" onclick="addHarjoite()">+ Lisää harjoite</button>
+          <div class="section-title">Uusi viikkoharjoitus</div>
+          <label class="form-label">Viikko</label><select id="new-week"></select>
+          <label class="form-label">Otsikko</label><input type="text" id="new-title" placeholder="esim. Pallonhallinta ja syötöt" />
+          <label class="form-label">Ohjeet</label><textarea id="new-desc" class="tall" placeholder="1. Pomputtelu 5 min&#10;2. Seinäsyötöt 50 oikealla + 50 vasemmalla&#10;3. ..."></textarea>
+          <label class="form-label">Videot (valinnainen)</label>
+          <textarea id="new-videos" placeholder="https://youtube.com/...&#10;Seinäsyöttö https://youtube.com/..."></textarea>
+          <div class="form-hint">Yksi linkki per rivi. Linkin eteen voi kirjoittaa videon nimen.</div>
+          <button class="add-btn" onclick="addViikko()">+ Lisää viikkoharjoitus</button>
         </div>
       </div>
 
@@ -214,13 +217,9 @@
         </div>
       </div>
 
-      <button class="accordion-btn" onclick="toggleAccordion('acc-history')"><span>Kirjaushistoria</span><span class="acc-count" id="acc-history-count"></span><span class="acc-arrow">▾</span></button>
+      <button class="accordion-btn" onclick="toggleAccordion('acc-history')"><span>Merkintähistoria</span><span class="acc-count" id="acc-history-count"></span><span class="acc-arrow">▾</span></button>
       <div class="accordion-body" id="acc-history">
         <div id="history-list"><div class="loading">Ladataan...</div></div>
-        <div style="margin-top:10px;border-top:1px solid var(--border);padding-top:10px">
-          <div id="clear-history-confirm" class="confirm-bar">Poistetaanko kaikki kirjaukset? <button class="confirm-yes" onclick="window.clearAllHistory()">Tyhjennä</button><button class="confirm-no" onclick="window.hideConfirm('clear-history-confirm')">Peruuta</button></div>
-          <button class="del-btn" style="width:100%;text-align:center" onclick="window.showConfirm('clear-history-confirm')">Tyhjennä kirjaushistoria</button>
-        </div>
       </div>
 
       <button class="accordion-btn" onclick="toggleAccordion('acc-season')"><span>Jakson nimi & kauden vaihto</span><span class="acc-count"></span><span class="acc-arrow">▾</span></button>
@@ -229,11 +228,11 @@
         <input type="text" id="season-label-input" placeholder="esim. Talvi 2026–27" />
         <button class="add-btn" style="margin-bottom:1rem" onclick="saveSeasonLabel()">Tallenna</button>
         <div style="border-top:1px solid var(--border);padding-top:1rem">
-          <div style="font-size:13px;color:var(--ink2);margin-bottom:8px">Arkistoi pelaajien harjoituskerrat ja nollaa kirjaukset. Pelaajat ja harjoitteet säilyvät.</div>
-          <label class="form-label">Kauden nimi</label>
-          <input type="text" id="season-name" placeholder="esim. Talvi 2026–27" />
+          <div style="font-size:13px;color:var(--ink2);margin-bottom:8px">Arkistoi pelaajien tehdyt viikot ja aloittaa uuden kauden. Aiempien viikkojen harjoitukset piilotetaan pelaajilta, mutta ne säilyvät valmentajan listassa. Jos tämän viikon harjoitus on jo julkaistu, uusi kausi alkaa ensi viikosta.</div>
+          <label class="form-label">Päättyvän kauden nimi</label>
+          <input type="text" id="season-name" placeholder="esim. Syksy 2026" />
           <div id="season-confirm" style="display:none;margin-bottom:8px">
-            <div style="font-size:12px;color:#c0001a;margin-bottom:8px;font-weight:600">⚠️ Nollaa kaikkien pelaajien harjoituskerrat.</div>
+            <div style="font-size:12px;color:#c0001a;margin-bottom:8px;font-weight:600">⚠️ Nollaa kaikkien pelaajien merkinnät.</div>
             <div style="display:flex;gap:8px">
               <button class="confirm-yes" style="flex:1" onclick="window.doSeasonReset()">Kyllä, aloita uusi kausi</button>
               <button class="confirm-no" style="flex:1" onclick="window.hideSeasonConfirm()">Peruuta</button>
@@ -248,22 +247,11 @@
   </div>
 </div>
 
-<!-- PROFIILI -->
-<div class="modal-overlay" id="profile-modal" onclick="closeProfile(event)">
-  <div class="modal-box">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
-      <div class="modal-title" id="profile-name">Profiili</div>
-      <button onclick="document.getElementById('profile-modal').classList.remove('show')" style="border:none;background:none;font-size:20px;cursor:pointer;color:var(--ink2)">✕</button>
-    </div>
-    <div id="profile-content"></div>
-  </div>
-</div>
-
 <div class="toast" id="toast"></div>
 
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-import { getFirestore, collection, doc, getDocs, addDoc, updateDoc, deleteDoc, serverTimestamp, runTransaction, increment }
+import { getFirestore, collection, doc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp }
   from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
 import { getAuth, signInAnonymously } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
 
@@ -285,27 +273,19 @@ try { await signInAnonymously(auth); } catch(e) { console.error('Auth epäonnist
 
 const TEAM = 'p17';
 const COACH_PW = '0506';
-const CATS = {
-  pomputtelu:      'Pomputtelu',
-  syotto:          'Syöttö',
-  pallonkasittely: 'Pallonkäsittely',
-  harhautukset:    'Harhautukset',
-  laukaisu:        'Laukaisu',
-  fysiikka:        'Fysiikka',
-  muu:             'Muu'
-};
 
 // Tietorakenne:
-//   teams/p17/players/{id}                 { name, kerrat }
-//   teams/p17/players/{id}/kirjaukset/{harjoiteId_pvm}  { hId, hTitle, date }
-//   teams/p17/harjoitteet/{id}             { title, desc, cat, video }
-// Vanhat haasteet (challenges) ja suoritukset (history, xp, done) jäävät tietokantaan koskemattomina.
+//   teams/p17/viikot/{id}                               { vuosi, vko, alku:'YYYY-MM-DD', title, desc, videos:[{label,url}] }
+//   teams/p17/players/{id}/viikkomerkinnat/{viikkoId}   { vId, vko, title, date }
+//   teams/p17/settings/*                                { seasonLabel, kausiAlku }
+// Aiempien versioiden data (challenges, harjoitteet, history, kirjaukset) jää tietokantaan koskemattomana.
 
 let players = [];
-let harjoitteet = [];
+let viikot = [];          // kaikki viikkoharjoitukset, uusin ensin
+let kausiAlku = '';       // kauden alkupäivä; tätä vanhemmat viikot piilotetaan pelaajilta
+let settingsRef = null;
 let currentPlayer = null;
-let catFilter = 'kaikki';
-let allKirjaukset = [];
+let allMerkinnat = [];
 
 // APUFUNKTIOT
 const col = (...path) => collection(db, 'teams', TEAM, ...path);
@@ -313,19 +293,41 @@ const ref = (...path) => doc(db, 'teams', TEAM, ...path);
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function pad(n){return String(n).padStart(2,'0');}
 function dateStr(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
 function today(){return dateStr(new Date());}
-function weekStart(){const d=new Date();const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return dateStr(d);}
+function mondayOf(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x;}
+function isoWeek(d){
+  const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
+  const day=t.getUTCDay()||7; t.setUTCDate(t.getUTCDate()+4-day);
+  const y=t.getUTCFullYear(); const w=Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7);
+  return {vuosi:y,vko:w};
+}
 function fmtDate(s){if(!s)return'';const [y,m,d]=s.split('-');return parseInt(d)+'.'+parseInt(m)+'.'+y;}
 function fmtShort(s){if(!s)return'';const [,m,d]=s.split('-');return parseInt(d)+'.'+parseInt(m)+'.';}
-function kertaa(n){return n+(n===1?' kerta':' kertaa');}
+function weekRange(alku){const a=parseDate(alku);const b=new Date(a);b.setDate(b.getDate()+6);return fmtShort(dateStr(a))+'–'+fmtShort(dateStr(b));}
 function initials(name){return name.split(' ').filter(Boolean).map(w=>w[0]).join('').toUpperCase().slice(0,2);}
-function catLabel(k){return CATS[k]||CATS.muu;}
 function showErr(id,msg){const el=document.getElementById(id);el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',6000);}
 function showOk(id,msg){const el=document.getElementById(id);if(!el)return;el.textContent=msg;el.style.display='block';setTimeout(()=>el.style.display='none',3000);}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2500);}
-function sortHarjoitteet(list){
-  const order=Object.keys(CATS);
-  return list.sort((a,b)=>(order.indexOf(a.cat)-order.indexOf(b.cat))||(a.title||'').localeCompare(b.title||'','fi'));
+
+const thisMonday = () => dateStr(mondayOf(new Date()));
+const seasonStartMonday = () => kausiAlku ? dateStr(mondayOf(parseDate(kausiAlku))) : '';
+// Pelaajille näkyvät viikot: kuluvan kauden viikot tähän viikkoon asti (tulevat viikot piilossa)
+function visibleViikot(){ const now=thisMonday(), s=seasonStartMonday(); return viikot.filter(v=>v.alku<=now&&(!s||v.alku>=s)); }
+function inSeason(v){ const s=seasonStartMonday(); return !s||v.alku>=s; }
+
+// Videot: yksi per rivi, linkin edessä oleva teksti on videon nimi
+function parseVideos(text){
+  return text.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+    const m=l.match(/https?:\/\/\S+/); if(!m) return null;
+    const label=l.replace(m[0],'').replace(/[:\-–|]\s*$/,'').trim();
+    return {label:label||'', url:m[0]};
+  }).filter(Boolean);
+}
+function videosToText(videos){ return (videos||[]).map(v=>(v.label?v.label+' ':'')+v.url).join('\n'); }
+function videosHtml(videos){
+  if(!videos||!videos.length) return '';
+  return `<div class="videos">${videos.map((v,i)=>`<a class="vid-link" href="${esc(v.url)}" target="_blank" rel="noopener">▶ ${esc(v.label||(videos.length>1?'Video '+(i+1):'Videoesimerkki'))}</a>`).join('')}</div>`;
 }
 
 // NAVIGOINTI
@@ -346,6 +348,7 @@ window.toggleAccordion = (id) => {
 
 window.showConfirm = (id) => { const el=document.getElementById(id); if(el) el.style.display='flex'; };
 window.hideConfirm = (id) => { const el=document.getElementById(id); if(el) el.style.display='none'; };
+window.toggleBox = (id) => { const el=document.getElementById(id); if(el) el.style.display=el.style.display==='block'?'none':'block'; };
 
 // LATAUS
 async function loadPlayers() {
@@ -356,42 +359,44 @@ async function loadPlayers() {
   } catch(e) { showErr('err-player','Yhteys epäonnistui: '+e.message); }
 }
 
-async function loadHarjoitteet() {
-  const snap = await getDocs(col('harjoitteet'));
-  harjoitteet = sortHarjoitteet(snap.docs.map(d=>({id:d.id,...d.data()})));
+async function loadViikot() {
+  const snap = await getDocs(col('viikot'));
+  viikot = snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.alku.localeCompare(a.alku));
 }
 
-async function loadKirjaukset(playerId) {
-  const snap = await getDocs(col('players',playerId,'kirjaukset'));
-  return snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+async function loadMerkinnat(playerId) {
+  const snap = await getDocs(col('players',playerId,'viikkomerkinnat'));
+  return snap.docs.map(d=>({id:d.id,...d.data()}));
 }
+
+async function loadSettings() {
+  try {
+    const snap=await getDocs(col('settings'));
+    settingsRef=snap.empty?null:snap.docs[0].ref;
+    const data=snap.empty?{}:snap.docs[0].data();
+    kausiAlku=data.kausiAlku||'';
+    renderSeasonLabel(data.seasonLabel||'');
+    document.getElementById('season-label-input').value=data.seasonLabel||'';
+  } catch(e){}
+}
+
+async function saveSettings(data){
+  if(settingsRef) await updateDoc(settingsRef,data);
+  else settingsRef=await addDoc(col('settings'),data);
+}
+
+// Tehdyt viikot kuluvalla kaudella (vain olemassa olevat ja jo julkaistut viikot lasketaan)
+function doneCount(merk){ const ids=new Set(visibleViikot().map(v=>v.id)); return merk.filter(m=>ids.has(m.vId)).length; }
 
 // PELAAJAN NÄKYMÄ
 function renderPlayerSelect() {
   const dd = document.getElementById('player-dropdown');
+  const sel = dd.value;
   dd.innerHTML = '<option value="">– Valitse pelaaja –</option>';
   [...players].sort((a,b)=>a.name.localeCompare(b.name,'fi')).forEach(p=>{
     const opt=document.createElement('option'); opt.value=p.id; opt.textContent=p.name; dd.appendChild(opt);
   });
-}
-
-function renderOverview() {
-  const el=document.getElementById('overview-list');
-  if(!players.length){el.innerHTML='<div class="loading">Ei pelaajia vielä.</div>';return;}
-  const sorted=[...players].sort((a,b)=>((b.kerrat||0)-(a.kerrat||0))||a.name.localeCompare(b.name,'fi'));
-  const max=Math.max(1,...sorted.map(p=>p.kerrat||0));
-  el.innerHTML=sorted.map((p,i)=>{
-    const n=p.kerrat||0;
-    return `<div class="card" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px">
-      <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--red);width:24px;text-align:center;flex-shrink:0">${i+1}</div>
-      <div class="avatar">${esc(initials(p.name))}</div>
-      <div style="flex:1;min-width:0">
-        <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--ink)">${esc(p.name)}</div>
-        <div style="height:4px;background:#e8eaed;border-radius:6px;overflow:hidden;margin-top:5px"><div style="height:100%;width:${Math.round(n/max*100)}%;background:var(--ink);border-radius:6px"></div></div>
-      </div>
-      <span class="level-badge">${kertaa(n)}</span>
-    </div></div>`;
-  }).join('');
+  dd.value=sel;
 }
 
 window.toggleOverview = async () => {
@@ -399,7 +404,25 @@ window.toggleOverview = async () => {
   const visible=panel.style.display==='none';
   panel.style.display=visible?'block':'none';
   document.getElementById('overview-toggle-btn').textContent=visible?'✕ Sulje tilanne':'📊 Kokonaistilanne';
-  if(visible){ await loadPlayers(); renderOverview(); }
+  if(!visible) return;
+  const el=document.getElementById('overview-list');
+  el.innerHTML='<div class="loading">Ladataan...</div>';
+  try {
+    await Promise.all([loadPlayers(), loadViikot()]);
+    const total=visibleViikot().length;
+    const rows=await Promise.all(players.map(async p=>({p, n:doneCount(await loadMerkinnat(p.id))})));
+    if(!rows.length){el.innerHTML='<div class="loading">Ei pelaajia vielä.</div>';return;}
+    rows.sort((a,b)=>(b.n-a.n)||a.p.name.localeCompare(b.p.name,'fi'));
+    el.innerHTML=rows.map(({p,n},i)=>`<div class="card" style="margin-bottom:8px"><div style="display:flex;align-items:center;gap:10px">
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:18px;font-weight:800;color:var(--red);width:24px;text-align:center;flex-shrink:0">${i+1}</div>
+      <div class="avatar">${esc(initials(p.name))}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;color:var(--ink)">${esc(p.name)}</div>
+        <div style="height:4px;background:#e8eaed;border-radius:6px;overflow:hidden;margin-top:5px"><div style="height:100%;width:${total?Math.round(n/total*100):0}%;background:var(--ink);border-radius:6px"></div></div>
+      </div>
+      <span class="level-badge">${n}/${total} viikkoa</span>
+    </div></div>`).join('');
+  } catch(e){ el.innerHTML='<div class="loading">Lataus epäonnistui.</div>'; }
 };
 
 window.logOut = () => {
@@ -413,138 +436,101 @@ window.logOut = () => {
 
 window.selectFromDropdown = async () => {
   const id=document.getElementById('player-dropdown').value; if(!id) return;
-  currentPlayer=id; catFilter='kaikki';
+  currentPlayer=id;
   try {
-    await loadHarjoitteet();
+    await Promise.all([loadViikot(), loadSettings()]);
     const p=players.find(x=>x.id===id);
-    if(p) p._kirjaukset=await loadKirjaukset(id);
+    if(p){
+      p._merk=await loadMerkinnat(id);
+      try { const s=await getDocs(col('players',id,'kaudet')); p._kaudet=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||'').localeCompare(a.date||'')); } catch(e){ p._kaudet=[]; }
+    }
   } catch(e){ showErr('err-player','Lataus epäonnistui: '+e.message); return; }
   document.getElementById('player-select-screen').style.display='none';
   document.getElementById('player-app').style.display='block';
   renderPlayerApp();
 };
 
-function renderPlayerApp() {
-  const p=players.find(x=>x.id===currentPlayer); if(!p) return;
-  const kirj=p._kirjaukset||[], ws=weekStart(), td=today();
-  const thisWeek=kirj.filter(k=>k.date>=ws).length;
-  document.getElementById('p-avatar').textContent=initials(p.name);
-  document.getElementById('p-name').textContent=p.name;
-  document.getElementById('p-stats').textContent=kertaa(kirj.length)+' yhteensä · '+thisWeek+' tällä viikolla';
-
-  // Kategoriasuodattimet – vain kategoriat joissa on harjoitteita
-  const usedCats=Object.keys(CATS).filter(k=>harjoitteet.some(h=>(CATS[h.cat]?h.cat:'muu')===k));
-  if(catFilter!=='kaikki'&&!usedCats.includes(catFilter)) catFilter='kaikki';
-  const fb=document.getElementById('cat-filters'); fb.innerHTML='';
-  if(usedCats.length>1){
-    ['kaikki',...usedCats].forEach(k=>{
-      const b=document.createElement('button');
-      b.className='filter-btn'+(catFilter===k?' active':'');
-      b.textContent=k==='kaikki'?'Kaikki':CATS[k];
-      b.onclick=()=>{catFilter=k;renderPlayerApp();};
-      fb.appendChild(b);
-    });
-  }
-
-  const list=document.getElementById('harjoite-list');
-  const visible=catFilter==='kaikki'?harjoitteet:harjoitteet.filter(h=>(CATS[h.cat]?h.cat:'muu')===catFilter);
-  if(!visible.length){list.innerHTML='<div class="loading">Ei harjoitteita vielä.</div>';return;}
-  list.innerHTML=visible.map(h=>{
-    const own=kirj.filter(k=>k.hId===h.id);
-    const doneToday=own.some(k=>k.date===td);
-    const last=own.length?own[own.length-1].date:null;
-    const meta=own.length?`Tehty ${kertaa(own.length)} · viimeksi ${fmtShort(last)}`:'Ei vielä tehty';
-    const vid=h.video?`<a class="vid-link" href="${esc(h.video)}" target="_blank" rel="noopener">▶ Videoesimerkki</a>`:'';
-    const action=doneToday
-      ?`<div class="done-bar"><span>✓ Tehty tänään</span><button class="undo-link" onclick="window.showConfirm('undo-${h.id}')">Peru</button></div>
-        <div class="confirm-bar" id="undo-${h.id}">Perutaanko tämän päivän merkintä? <button class="confirm-yes" onclick="window.unmarkDone('${h.id}')">Peru</button><button class="confirm-no" onclick="window.hideConfirm('undo-${h.id}')">Ei</button></div>`
-      :`<button class="mark-btn" onclick="window.markDone('${h.id}')">✓ Tein tämän tänään</button>`;
-    return `<div class="card${doneToday?' done':''}">
-      <div style="display:flex;align-items:flex-start;gap:8px">
-        <div style="flex:1;min-width:0">
-          <span class="cat-pill">${esc(catLabel(h.cat))}</span>
-          <div class="ch-title">${esc(h.title)}</div>
-          <div class="ch-desc">${esc(h.desc)}</div>
-          ${vid}
-          <div class="ch-meta">${meta}</div>
-        </div>
-        ${own.length?`<span class="count-pill">${own.length}×</span>`:''}
-      </div>
-      ${action}
-    </div>`;
-  }).join('');
+function markArea(v, m) {
+  if(m) return `<div class="done-bar"><span>✓ Tehty ${fmtShort(m.date)}</span><button class="undo-link" onclick="window.showConfirm('undo-${v.id}')">Peru</button></div>
+    <div class="confirm-bar" id="undo-${v.id}">Perutaanko merkintä? <button class="confirm-yes" onclick="window.unmarkDone('${v.id}')">Peru</button><button class="confirm-no" onclick="window.hideConfirm('undo-${v.id}')">Ei</button></div>`;
+  return `<button class="mark-btn" onclick="window.markDone('${v.id}')">✓ Tein tämän viikon harjoituksen</button>`;
 }
 
-window.markDone = async (hId) => {
+function renderPlayerApp() {
   const p=players.find(x=>x.id===currentPlayer); if(!p) return;
-  const date=today(), kid=hId+'_'+date;
-  if((p._kirjaukset||[]).some(k=>k.id===kid)) return;
-  const h=harjoitteet.find(x=>x.id===hId);
-  const kRef=ref('players',p.id,'kirjaukset',kid), pRef=ref('players',p.id);
+  const merk=p._merk||[];
+  const byV=Object.fromEntries(merk.map(m=>[m.vId,m]));
+  const vis=visibleViikot();
+  document.getElementById('p-avatar').textContent=initials(p.name);
+  document.getElementById('p-name').textContent=p.name;
+  document.getElementById('p-stats').textContent=`${doneCount(merk)}/${vis.length} viikkoa tehty`;
+
+  // Tämä viikko
+  const now=thisMonday();
+  const cur=vis.find(v=>v.alku===now);
+  const {vko}=isoWeek(new Date());
+  document.getElementById('current-title').textContent=`Tämän viikon harjoitus · vko ${vko}`;
+  document.getElementById('current-week').innerHTML = cur
+    ? `<div class="card${byV[cur.id]?' done':''}">
+        <span class="week-pill now">Viikko ${cur.vko} · ${weekRange(cur.alku)}</span>
+        <div class="ch-title">${esc(cur.title||'Viikon harjoitus')}</div>
+        <div class="ch-desc">${esc(cur.desc)}</div>
+        ${videosHtml(cur.videos)}
+        ${markArea(cur, byV[cur.id])}
+      </div>`
+    : `<div class="card"><div class="empty-week">Tämän viikon harjoitusta ei ole vielä julkaistu.</div></div>`;
+
+  // Aiemmat viikot (voi merkitä jälkikäteen)
+  const past=vis.filter(v=>v.alku<now);
+  document.getElementById('past-weeks').innerHTML = past.length
+    ? `<div class="section-title" style="margin-top:1.25rem">Aiemmat viikot</div>` + past.map(v=>{
+        const m=byV[v.id];
+        return `<details class="past${m?' done':''}">
+          <summary><span class="past-week">Vko ${v.vko}</span><span class="past-title">${esc(v.title||'Viikon harjoitus')}</span><span class="past-status${m?'':' no'}">${m?'✓ Tehty':'Ei tehty'}</span></summary>
+          <div class="past-body">
+            <div class="ch-desc">${esc(v.desc)}</div>
+            ${videosHtml(v.videos)}
+            ${markArea(v, m)}
+          </div>
+        </details>`;
+      }).join('')
+    : '';
+
+  // Aiemmat kaudet
+  const k=p._kaudet||[];
+  document.getElementById('player-kaudet').innerHTML = k.length
+    ? `<div class="section-title" style="margin-top:1.25rem">Aiemmat kaudet</div><div class="card">${k.map(x=>`<div class="history-row"><span style="font-weight:600;color:var(--ink)">${esc(x.nimi||'Kausi')}</span><span>${kausiTulos(x)}</span></div>`).join('')}</div>`
+    : '';
+}
+
+function kausiTulos(x){
+  if(x.viikot!=null) return x.viikot+(x.viikkojaYht!=null?'/'+x.viikkojaYht:'')+' viikkoa';
+  if(x.kerrat!=null) return x.kerrat+' kertaa';
+  return (x.xp||0)+' XP';
+}
+
+window.markDone = async (vId) => {
+  const p=players.find(x=>x.id===currentPlayer); if(!p) return;
+  if((p._merk||[]).some(m=>m.vId===vId)) return;
+  const v=viikot.find(x=>x.id===vId); if(!v) return;
+  const data={vId, vko:v.vko, vuosi:v.vuosi, title:v.title||'', date:today(), ts:serverTimestamp()};
   try {
-    const added=await runTransaction(db, async tx=>{
-      const s=await tx.get(kRef);
-      if(s.exists()) return false;
-      tx.set(kRef,{hId, hTitle:h?h.title:'', date, ts:serverTimestamp()});
-      tx.update(pRef,{kerrat:increment(1)});
-      return true;
-    });
-    if(added){
-      p.kerrat=(p.kerrat||0)+1;
-      p._kirjaukset.push({id:kid,hId,hTitle:h?h.title:'',date});
-      showToast('💪 Kirjattu – hienoa!');
-    } else {
-      p._kirjaukset=await loadKirjaukset(p.id);
-      showToast('Tämä oli jo merkitty tänään.');
-    }
+    await setDoc(ref('players',p.id,'viikkomerkinnat',vId), data);
+    p._merk.push({id:vId,...data});
+    showToast('💪 Merkitty – hienoa!');
     renderPlayerApp();
   } catch(e){ showErr('err-player','Tallennus epäonnistui: '+e.message); }
 };
 
-window.unmarkDone = async (hId) => {
+window.unmarkDone = async (vId) => {
   const p=players.find(x=>x.id===currentPlayer); if(!p) return;
-  const kid=hId+'_'+today();
-  const kRef=ref('players',p.id,'kirjaukset',kid), pRef=ref('players',p.id);
   try {
-    const removed=await runTransaction(db, async tx=>{
-      const s=await tx.get(kRef);
-      if(!s.exists()) return false;
-      tx.delete(kRef);
-      tx.update(pRef,{kerrat:increment(-1)});
-      return true;
-    });
-    if(removed) p.kerrat=Math.max(0,(p.kerrat||0)-1);
-    p._kirjaukset=(p._kirjaukset||[]).filter(k=>k.id!==kid);
+    await deleteDoc(ref('players',p.id,'viikkomerkinnat',vId));
+    p._merk=(p._merk||[]).filter(m=>m.vId!==vId);
     showToast('Merkintä peruttu.');
     renderPlayerApp();
   } catch(e){ showErr('err-player','Peruutus epäonnistui: '+e.message); }
 };
-
-window.openProfile = async () => {
-  const p=players.find(x=>x.id===currentPlayer); if(!p) return;
-  const kirj=p._kirjaukset||[];
-  let kaudet=[];
-  try { const s=await getDocs(col('players',p.id,'kaudet')); kaudet=s.docs.map(d=>d.data()).sort((a,b)=>(b.date||'').localeCompare(a.date||'')); } catch(e){}
-  document.getElementById('profile-name').textContent=p.name;
-  const perH={};
-  kirj.forEach(k=>{ const key=k.hId; if(!perH[key]) perH[key]={title:(harjoitteet.find(h=>h.id===k.hId)||{}).title||k.hTitle||'Harjoite',n:0}; perH[key].n++; });
-  const perRows=Object.values(perH).sort((a,b)=>b.n-a.n).map(x=>`<div class="history-row"><span style="color:var(--ink)">${esc(x.title)}</span><span style="font-weight:600">${x.n}×</span></div>`).join('')||'<div style="font-size:13px;color:var(--ink2)">Ei kirjauksia vielä.</div>';
-  const recent=kirj.slice(-10).reverse().map(k=>`<div class="history-row"><span>${esc(k.hTitle||'Harjoite')}</span><span>${fmtDate(k.date)}</span></div>`).join('')||'<div style="font-size:13px;color:var(--ink2)">Ei kirjauksia vielä.</div>';
-  document.getElementById('profile-content').innerHTML=`
-    <div class="stat-grid" style="grid-template-columns:1fr 1fr">
-      <div class="stat-box"><div class="stat-label">Yhteensä</div><div class="stat-val">${kirj.length}</div></div>
-      <div class="stat-box"><div class="stat-label">Tällä viikolla</div><div class="stat-val">${kirj.filter(k=>k.date>=weekStart()).length}</div></div>
-    </div>
-    <div class="section-title">Harjoitteittain</div>
-    <div class="card">${perRows}</div>
-    <div class="section-title">Viimeisimmät</div>
-    <div class="card">${recent}</div>
-    ${kaudet.length?`<div class="section-title" style="margin-top:1rem">Aiemmat kaudet</div>
-    <div class="card">${kaudet.map(k=>`<div class="history-row"><span style="font-weight:600;color:var(--ink)">${esc(k.nimi||'Kausi')}</span><span>${k.kerrat!=null?kertaa(k.kerrat):(k.xp||0)+' XP'}</span></div>`).join('')}</div>`:''}`;
-  document.getElementById('profile-modal').classList.add('show');
-};
-
-window.closeProfile = (e) => { if(e.target===document.getElementById('profile-modal')) document.getElementById('profile-modal').classList.remove('show'); };
 
 // VALMENTAJA
 window.checkPw = () => {
@@ -555,50 +541,101 @@ window.checkPw = () => {
   } else { document.getElementById('pw-field').value=''; document.getElementById('pw-field').placeholder='Väärä koodi!'; }
 };
 
-document.getElementById('new-cat').innerHTML=Object.entries(CATS).map(([v,l])=>`<option value="${v}">${l}</option>`).join('');
+// Viikkovalinta: 2 viikkoa taaksepäin – 10 viikkoa eteenpäin
+function weekOptions(selectedAlku, excludeId){
+  const taken=new Set(viikot.filter(v=>v.id!==excludeId).map(v=>v.alku));
+  const base=mondayOf(new Date()); const opts=[];
+  for(let i=-2;i<=10;i++){
+    const d=new Date(base); d.setDate(d.getDate()+i*7);
+    opts.push(dateStr(d));
+  }
+  if(selectedAlku&&!opts.includes(selectedAlku)) opts.unshift(selectedAlku);
+  const def=selectedAlku||opts.find(a=>a>=dateStr(base)&&!taken.has(a))||dateStr(base);
+  return opts.map(a=>{
+    const {vko}=isoWeek(parseDate(a));
+    const lbl=`Vko ${vko} (${weekRange(a)})${a===dateStr(base)?' – tämä viikko':''}${taken.has(a)?' – varattu':''}`;
+    return `<option value="${a}"${a===def?' selected':''}>${lbl}</option>`;
+  }).join('');
+}
 
 async function loadCoach() {
   try {
     const pSnap=await getDocs(col('players'));
     players=pSnap.docs.map(d=>({id:d.id,...d.data()}));
     renderPlayerSelect();
-    await loadHarjoitteet();
-    allKirjaukset=[];
+    await Promise.all([loadViikot(), loadSettings()]);
+    allMerkinnat=[];
     await Promise.all(players.map(async p=>{
-      const k=await loadKirjaukset(p.id);
-      k.forEach(x=>allKirjaukset.push({playerId:p.id,playerName:p.name,...x}));
+      (await loadMerkinnat(p.id)).forEach(m=>allMerkinnat.push({playerId:p.id,playerName:p.name,...m}));
     }));
-    allKirjaukset.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(a.playerName||'').localeCompare(b.playerName||'','fi'));
+    allMerkinnat.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(a.playerName||'').localeCompare(b.playerName||'','fi'));
 
+    const cur=viikot.find(v=>v.alku===thisMonday());
+    const curDone=cur?allMerkinnat.filter(m=>m.vId===cur.id).length:0;
+    const seasonCount=viikot.filter(inSeason).length;
     document.getElementById('coach-stats').innerHTML=`
       <div class="stat-box"><div class="stat-label">Pelaajia</div><div class="stat-val">${players.length}</div></div>
-      <div class="stat-box"><div class="stat-label">Kirjauksia</div><div class="stat-val">${allKirjaukset.length}</div></div>
-      <div class="stat-box"><div class="stat-label">Harjoitteita</div><div class="stat-val">${harjoitteet.length}</div></div>`;
+      <div class="stat-box"><div class="stat-label">Viikkoja</div><div class="stat-val">${seasonCount}</div></div>
+      <div class="stat-box"><div class="stat-label">Tällä vk tehty</div><div class="stat-val">${cur?curDone+'/'+players.length:'–'}</div></div>`;
     document.getElementById('acc-players-count').textContent=players.length;
-    document.getElementById('acc-harjoitteet-count').textContent=harjoitteet.length;
-    document.getElementById('acc-history-count').textContent=allKirjaukset.length;
+    document.getElementById('acc-viikot-count').textContent=seasonCount;
+    document.getElementById('acc-history-count').textContent=allMerkinnat.length;
+    document.getElementById('new-week').innerHTML=weekOptions('', null);
 
+    renderCoachViikot();
     renderCoachPlayers();
-    renderCoachHarjoitteet();
     renderHistory();
     await loadSeasonArchive();
-    await loadSeasonLabel();
   } catch(e){ showErr('err-coach','Lataus epäonnistui: '+e.message); }
+}
+
+function renderCoachViikot() {
+  const cl=document.getElementById('coach-viikko-list');
+  if(!viikot.length){cl.innerHTML='<div style="font-size:13px;color:var(--ink2);padding:8px 0">Ei viikkoharjoituksia vielä. Lisää ensimmäinen alta.</div>';return;}
+  const now=thisMonday();
+  const sortedPlayers=[...players].sort((a,b)=>a.name.localeCompare(b.name,'fi'));
+  cl.innerHTML=viikot.map(v=>{
+    const doneIds=new Set(allMerkinnat.filter(m=>m.vId===v.id).map(m=>m.playerId));
+    const tehneet=sortedPlayers.filter(p=>doneIds.has(p.id)).map(p=>esc(p.name));
+    const eivat=sortedPlayers.filter(p=>!doneIds.has(p.id)).map(p=>esc(p.name));
+    const status=v.alku>now?'tulossa':v.alku===now?'tämä viikko':'';
+    return `<div class="${inSeason(v)?'':'old-season'}" style="padding:8px 0;border-bottom:1px solid var(--border)">
+      <div style="display:flex;align-items:center;gap:8px">
+        <div style="flex:1;min-width:0">
+          <div style="font-size:11px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em">Vko ${v.vko} · ${weekRange(v.alku)}${status?' · '+status:''}${inSeason(v)?'':' · ed. kausi'}</div>
+          <div style="font-size:14px;font-weight:600;color:var(--ink)">${esc(v.title||'Viikon harjoitus')}</div>
+        </div>
+        <button class="edit-btn" onclick="window.toggleBox('who-${v.id}')">${doneIds.size}/${players.length}</button>
+        <button class="edit-btn" onclick="window.toggleBox('edit-${v.id}')">Muokkaa</button>
+        <button class="del-btn" onclick="window.showConfirm('confirm-v-${v.id}')">Poista</button>
+      </div>
+      <div class="who-box" id="who-${v.id}"><b>Tehneet (${tehneet.length}):</b> ${tehneet.join(', ')||'–'}<br><b>Ei vielä (${eivat.length}):</b> ${eivat.join(', ')||'–'}</div>
+      <div class="confirm-bar" id="confirm-v-${v.id}">Poistetaanko viikkoharjoitus? <button class="confirm-yes" onclick="window.deleteViikko('${v.id}')">Poista</button><button class="confirm-no" onclick="window.hideConfirm('confirm-v-${v.id}')">Peruuta</button></div>
+      <div class="edit-form" id="edit-${v.id}">
+        <label class="form-label">Viikko</label><select id="edit-week-${v.id}">${weekOptions(v.alku, v.id)}</select>
+        <label class="form-label">Otsikko</label><input type="text" id="edit-title-${v.id}" value="${esc(v.title)}" />
+        <label class="form-label">Ohjeet</label><textarea class="tall" id="edit-desc-${v.id}">${esc(v.desc)}</textarea>
+        <label class="form-label">Videot</label><textarea id="edit-videos-${v.id}">${esc(videosToText(v.videos))}</textarea>
+        <div class="form-hint">Yksi linkki per rivi. Linkin eteen voi kirjoittaa videon nimen.</div>
+        <div style="margin-top:8px"><button class="save-btn" onclick="window.saveViikko('${v.id}')">Tallenna</button><button class="cancel-btn" onclick="window.toggleBox('edit-${v.id}')">Peruuta</button></div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 function renderCoachPlayers() {
   const pl=document.getElementById('coach-player-list');
   if(!players.length){pl.innerHTML='<div style="font-size:13px;color:var(--ink2);padding:8px 0">Ei pelaajia vielä.</div>';return;}
-  const ws=weekStart();
+  const total=visibleViikot().length;
   pl.innerHTML=[...players].sort((a,b)=>a.name.localeCompare(b.name,'fi')).map(p=>{
-    const own=allKirjaukset.filter(k=>k.playerId===p.id);
-    const week=own.filter(k=>k.date>=ws).length;
-    const last=own.length?own[0].date:null;
+    const own=allMerkinnat.filter(m=>m.playerId===p.id);
+    const n=doneCount(own);
+    const last=own.length?own[0]:null;
     return `<div class="player-row">
       <div class="avatar">${esc(initials(p.name))}</div>
       <div style="flex:1;min-width:0">
         <div style="font-size:14px;font-weight:600;color:var(--ink)">${esc(p.name)}</div>
-        <div style="font-size:12px;color:var(--ink2)">${kertaa(own.length)} · ${week} tällä viikolla${last?' · viimeksi '+fmtShort(last):''}</div>
+        <div style="font-size:12px;color:var(--ink2)">${n}/${total} viikkoa${last?' · viimeksi vko '+last.vko:''}</div>
         <div class="confirm-bar" id="confirm-p-${p.id}">Poistetaanko pelaaja? <button class="confirm-yes" onclick="window.deletePlayer('${p.id}')">Poista</button><button class="confirm-no" onclick="window.hideConfirm('confirm-p-${p.id}')">Peruuta</button></div>
       </div>
       <button class="del-btn" onclick="window.showConfirm('confirm-p-${p.id}')">Poista</button>
@@ -606,93 +643,68 @@ function renderCoachPlayers() {
   }).join('');
 }
 
-function renderCoachHarjoitteet() {
-  const cl=document.getElementById('coach-harjoite-list');
-  if(!harjoitteet.length){cl.innerHTML='<div style="font-size:13px;color:var(--ink2);padding:8px 0">Ei harjoitteita vielä. Lisää ensimmäinen alta.</div>';return;}
-  let html='';
-  Object.entries(CATS).forEach(([catKey,label])=>{
-    const list=harjoitteet.filter(h=>(CATS[h.cat]?h.cat:'muu')===catKey); if(!list.length) return;
-    html+=`<div style="margin:10px 0 4px"><span class="cat-pill">${label}</span></div>`;
-    list.forEach(h=>{
-      const n=allKirjaukset.filter(k=>k.hId===h.id).length;
-      const catOptions=Object.entries(CATS).map(([v,l])=>`<option value="${v}"${h.cat===v?' selected':''}>${l}</option>`).join('');
-      html+=`<div style="padding:6px 0;border-bottom:1px solid var(--border)">
-        <div style="display:flex;align-items:center;gap:8px">
-          <div style="flex:1;min-width:0">
-            <span style="font-size:13px;font-weight:500;color:var(--ink)">${esc(h.title)}</span>
-            <span style="font-size:11px;color:var(--ink2);margin-left:6px">${kertaa(n)}</span>
-          </div>
-          <button class="edit-btn" onclick="window.toggleEdit('edit-${h.id}')">Muokkaa</button>
-          <button class="del-btn" onclick="window.showConfirm('confirm-h-${h.id}')">Poista</button>
-        </div>
-        <div class="confirm-bar" id="confirm-h-${h.id}">Poistetaanko harjoite? Kirjaukset säilyvät historiassa. <button class="confirm-yes" onclick="window.deleteHarjoite('${h.id}')">Poista</button><button class="confirm-no" onclick="window.hideConfirm('confirm-h-${h.id}')">Peruuta</button></div>
-        <div class="edit-form" id="edit-${h.id}">
-          <label class="form-label">Nimi</label><input type="text" id="edit-title-${h.id}" value="${esc(h.title)}" />
-          <label class="form-label">Ohje</label><textarea id="edit-desc-${h.id}">${esc(h.desc)}</textarea>
-          <label class="form-label">Kategoria</label><select id="edit-cat-${h.id}">${catOptions}</select>
-          <label class="form-label">YouTube-linkki</label><input type="text" id="edit-video-${h.id}" value="${esc(h.video||'')}" />
-          <div style="margin-top:8px"><button class="save-btn" onclick="window.saveHarjoite('${h.id}')">Tallenna</button><button class="cancel-btn" onclick="window.toggleEdit('edit-${h.id}')">Peruuta</button></div>
-        </div>
-      </div>`;
-    });
-  });
-  cl.innerHTML=html;
-}
-
 function renderHistory() {
   const hl=document.getElementById('history-list');
-  if(!allKirjaukset.length){hl.innerHTML='<div style="font-size:13px;color:var(--ink2);padding:8px 0">Ei vielä kirjauksia.</div>';return;}
-  hl.innerHTML=allKirjaukset.map(k=>`<div class="history-row"><span><span style="font-weight:600;color:var(--ink)">${esc(k.playerName)}</span> – ${esc(k.hTitle||'Harjoite')}</span><span style="white-space:nowrap">${fmtDate(k.date)}</span></div>`).join('');
+  if(!allMerkinnat.length){hl.innerHTML='<div style="font-size:13px;color:var(--ink2);padding:8px 0">Ei vielä merkintöjä.</div>';return;}
+  hl.innerHTML=allMerkinnat.map(m=>`<div class="history-row"><span><span style="font-weight:600;color:var(--ink)">${esc(m.playerName)}</span> – vko ${m.vko}${m.title?' '+esc(m.title):''}</span><span style="white-space:nowrap">${fmtDate(m.date)}</span></div>`).join('');
 }
+
+function readForm(prefix){
+  const alku=document.getElementById(prefix+'week').value;
+  const {vuosi,vko}=isoWeek(parseDate(alku));
+  return {
+    alku, vuosi, vko,
+    title:document.getElementById(prefix+'title').value.trim(),
+    desc:document.getElementById(prefix+'desc').value.trim(),
+    videos:parseVideos(document.getElementById(prefix+'videos').value)
+  };
+}
+
+window.addViikko = async () => {
+  const data=readForm('new-');
+  if(!data.title&&!data.desc){document.getElementById('new-title').focus();return;}
+  if(viikot.some(v=>v.alku===data.alku)){showErr('err-coach','Viikolle '+data.vko+' on jo harjoitus. Muokkaa sitä tai valitse toinen viikko.');return;}
+  try {
+    await addDoc(col('viikot'),{...data, createdAt:serverTimestamp()});
+    ['new-title','new-desc','new-videos'].forEach(id=>document.getElementById(id).value='');
+    showOk('ok-coach','✓ Viikon '+data.vko+' harjoitus lisätty!'); await loadCoach();
+  } catch(e){ showErr('err-coach','Lisäys epäonnistui: '+e.message); }
+};
+
+window.saveViikko = async (id) => {
+  const alku=document.getElementById('edit-week-'+id).value;
+  const {vuosi,vko}=isoWeek(parseDate(alku));
+  const upd={alku,vuosi,vko,
+    title:document.getElementById('edit-title-'+id).value.trim(),
+    desc:document.getElementById('edit-desc-'+id).value.trim(),
+    videos:parseVideos(document.getElementById('edit-videos-'+id).value)};
+  if(viikot.some(v=>v.id!==id&&v.alku===alku)){showErr('err-coach','Viikolle '+vko+' on jo toinen harjoitus.');return;}
+  try {
+    await updateDoc(ref('viikot',id),upd);
+    showOk('ok-coach','✓ Tallennettu!'); await loadCoach();
+  } catch(e){ showErr('err-coach','Tallennus epäonnistui: '+e.message); }
+};
+
+window.deleteViikko = async (id) => {
+  try {
+    await deleteDoc(ref('viikot',id));
+    showOk('ok-coach','✓ Viikkoharjoitus poistettu.'); await loadCoach();
+  } catch(e){ showErr('err-coach','Poisto epäonnistui: '+e.message); }
+};
 
 window.addPlayer = async () => {
   const name=document.getElementById('new-player-name').value.trim(); if(!name) return;
   try {
-    await addDoc(col('players'),{name,kerrat:0,createdAt:serverTimestamp()});
+    await addDoc(col('players'),{name,createdAt:serverTimestamp()});
     document.getElementById('new-player-name').value='';
     showOk('ok-coach','✓ Pelaaja "'+name+'" lisätty!');
     await loadCoach();
   } catch(e){ showErr('err-coach','Lisäys epäonnistui: '+e.message); }
 };
 
-window.addHarjoite = async () => {
-  const title=document.getElementById('new-title').value.trim(); if(!title){document.getElementById('new-title').focus();return;}
-  try {
-    await addDoc(col('harjoitteet'),{
-      title, desc:document.getElementById('new-desc').value.trim(),
-      cat:document.getElementById('new-cat').value,
-      video:document.getElementById('new-video').value.trim()||null,
-      createdAt:serverTimestamp()
-    });
-    ['new-title','new-desc','new-video'].forEach(id=>document.getElementById(id).value='');
-    showOk('ok-coach','✓ Harjoite lisätty!'); await loadCoach();
-  } catch(e){ showErr('err-coach','Lisäys epäonnistui: '+e.message); }
-};
-
-window.toggleEdit = (id) => { const el=document.getElementById(id); if(!el) return; el.style.display=el.style.display==='block'?'none':'block'; };
-
-window.saveHarjoite = async (id) => {
-  const title=document.getElementById('edit-title-'+id).value.trim(); if(!title) return;
-  try {
-    await updateDoc(ref('harjoitteet',id),{
-      title, desc:document.getElementById('edit-desc-'+id).value.trim(),
-      cat:document.getElementById('edit-cat-'+id).value,
-      video:document.getElementById('edit-video-'+id).value.trim()||null
-    });
-    showOk('ok-coach','✓ Harjoite tallennettu!'); await loadCoach();
-  } catch(e){ showErr('err-coach','Tallennus epäonnistui: '+e.message); }
-};
-
-window.deleteHarjoite = async (id) => {
-  try {
-    await deleteDoc(ref('harjoitteet',id));
-    showOk('ok-coach','✓ Harjoite poistettu.'); await loadCoach();
-  } catch(e){ showErr('err-coach','Poisto epäonnistui: '+e.message); }
-};
-
 window.deletePlayer = async (id) => {
   try {
-    for(const sub of ['kirjaukset','history']){
+    for(const sub of ['viikkomerkinnat','kirjaukset','history']){
       const s=await getDocs(col('players',id,sub));
       await Promise.all(s.docs.map(d=>deleteDoc(d.ref)));
     }
@@ -702,29 +714,15 @@ window.deletePlayer = async (id) => {
 };
 
 // JAKSON NIMI & KAUDET
-window.saveSeasonLabel = async () => {
-  const label=document.getElementById('season-label-input').value.trim();
-  try {
-    const snap=await getDocs(col('settings'));
-    if(!snap.empty){ await updateDoc(snap.docs[0].ref,{seasonLabel:label}); }
-    else { await addDoc(col('settings'),{seasonLabel:label}); }
-    renderSeasonLabel(label);
-    showOk('ok-coach','✓ Jakson nimi tallennettu!');
-  } catch(e){ showErr('err-coach','Tallennus epäonnistui: '+e.message); }
-};
-
 function renderSeasonLabel(label){
   document.getElementById('season-subtitle').innerHTML=label?`<span class="season-tag">${esc(label)}</span>`:'';
 }
 
-async function loadSeasonLabel() {
-  try {
-    const snap=await getDocs(col('settings'));
-    const label=snap.empty?'':(snap.docs[0].data().seasonLabel||'');
-    renderSeasonLabel(label);
-    document.getElementById('season-label-input').value=label;
-  } catch(e){}
-}
+window.saveSeasonLabel = async () => {
+  const label=document.getElementById('season-label-input').value.trim();
+  try { await saveSettings({seasonLabel:label}); renderSeasonLabel(label); showOk('ok-coach','✓ Jakson nimi tallennettu!'); }
+  catch(e){ showErr('err-coach','Tallennus epäonnistui: '+e.message); }
+};
 
 window.showSeasonConfirm = () => {
   const name=document.getElementById('season-name').value.trim();
@@ -740,18 +738,24 @@ window.hideSeasonConfirm = () => {
 window.doSeasonReset = async () => {
   const name=document.getElementById('season-name').value.trim(); if(!name) return;
   try {
+    await loadViikot();
+    const total=visibleViikot().length;
     const date=today();
     const freshSnap=await getDocs(col('players'));
     const virheet=[];
     for(const d of freshSnap.docs){
       const p={id:d.id,...d.data()};
       try {
-        const kSnap=await getDocs(col('players',p.id,'kirjaukset'));
-        await addDoc(col('players',p.id,'kaudet'),{nimi:name, kerrat:kSnap.size, date, ts:serverTimestamp()});
-        await Promise.all(kSnap.docs.map(x=>deleteDoc(x.ref)));
-        await updateDoc(ref('players',p.id),{kerrat:0});
+        const mSnap=await getDocs(col('players',p.id,'viikkomerkinnat'));
+        const n=doneCount(mSnap.docs.map(x=>x.data()));
+        await addDoc(col('players',p.id,'kaudet'),{nimi:name, viikot:n, viikkojaYht:total, date, ts:serverTimestamp()});
+        await Promise.all(mSnap.docs.map(x=>deleteDoc(x.ref)));
       } catch(e){ virheet.push(p.name); }
     }
+    // Uusi kausi alkaa seuraavasta maanantaista, jos kuluvan viikon harjoitus on jo julkaistu ja kuulunut päättyneeseen kauteen
+    const curExists=viikot.some(v=>v.alku===thisMonday());
+    const next=mondayOf(new Date()); if(curExists) next.setDate(next.getDate()+7);
+    await saveSettings({kausiAlku:dateStr(next)});
     document.getElementById('season-name').value='';
     window.hideSeasonConfirm();
     if(virheet.length){ showErr('err-coach','⚠️ Epäonnistui: '+virheet.join(', ')); }
@@ -770,29 +774,28 @@ async function loadSeasonArchive() {
       snap.docs.forEach(d=>{
         const data=d.data(), key=data.nimi||'Kausi';
         if(!kaudetMap[key]) kaudetMap[key]={date:data.date||'',pelaajat:[],docs:[]};
-        kaudetMap[key].pelaajat.push({name:p.name,kerrat:data.kerrat,xp:data.xp||0,suorituksia:data.suorituksia||0});
+        kaudetMap[key].pelaajat.push({name:p.name,...data});
         kaudetMap[key].docs.push({playerId:p.id,docId:d.id});
       });
     }));
     const kaudet=Object.entries(kaudetMap).sort((a,b)=>b[1].date.localeCompare(a[1].date));
     if(!kaudet.length){el.innerHTML='<div style="font-size:13px;color:var(--ink2)">Ei arkistoituja kausia.</div>';return;}
-    el.innerHTML='';
-    kaudet.forEach(([nimi,data],i)=>{
+    const score=x=>x.viikot??x.kerrat??x.xp??0;
+    el.innerHTML=kaudet.map(([nimi,data],i)=>{
       const safeId='k'+i;
       window._seasonDocs[safeId]=data.docs;
-      const score=p=>p.kerrat!=null?p.kerrat:p.xp;
       const sorted=[...data.pelaajat].sort((a,b)=>score(b)-score(a));
-      const block=document.createElement('div'); block.style.cssText='margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden';
-      block.innerHTML=`<div style="background:var(--bg3);padding:8px 12px;font-size:12px;font-weight:700;color:var(--ink2);display:flex;justify-content:space-between;align-items:center">
-        <span>${esc(nimi)} <span style="font-weight:400">· ${fmtDate(data.date)}</span></span>
-        <button class="del-btn" onclick="window.showConfirm('confirm-season-${safeId}')">Poista</button>
-      </div>
-      <div class="confirm-bar" id="confirm-season-${safeId}" style="padding:8px 12px;background:#fff8f8">
-        Poistetaanko kausi pysyvästi? <button class="confirm-yes" onclick="window.deleteSeason('${safeId}')">Poista</button><button class="confirm-no" onclick="window.hideConfirm('confirm-season-${safeId}')">Peruuta</button>
-      </div>
-      ${sorted.map(p=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 12px;border-top:1px solid var(--border);color:var(--ink2)"><span>${esc(p.name)}</span><span style="font-weight:600;color:var(--ink)">${p.kerrat!=null?kertaa(p.kerrat):p.xp+' XP · '+p.suorituksia+' suoritusta'}</span></div>`).join('')}`;
-      el.appendChild(block);
-    });
+      return `<div style="margin-bottom:10px;border:1px solid var(--border);border-radius:10px;overflow:hidden">
+        <div style="background:var(--bg3);padding:8px 12px;font-size:12px;font-weight:700;color:var(--ink2);display:flex;justify-content:space-between;align-items:center">
+          <span>${esc(nimi)} <span style="font-weight:400">· ${fmtDate(data.date)}</span></span>
+          <button class="del-btn" onclick="window.showConfirm('confirm-season-${safeId}')">Poista</button>
+        </div>
+        <div class="confirm-bar" id="confirm-season-${safeId}" style="padding:8px 12px;background:#fff8f8">
+          Poistetaanko kausi pysyvästi? <button class="confirm-yes" onclick="window.deleteSeason('${safeId}')">Poista</button><button class="confirm-no" onclick="window.hideConfirm('confirm-season-${safeId}')">Peruuta</button>
+        </div>
+        ${sorted.map(x=>`<div style="display:flex;justify-content:space-between;font-size:12px;padding:5px 12px;border-top:1px solid var(--border);color:var(--ink2)"><span>${esc(x.name)}</span><span style="font-weight:600;color:var(--ink)">${kausiTulos(x)}</span></div>`).join('')}
+      </div>`;
+    }).join('');
   } catch(e){ el.innerHTML='<div style="font-size:13px;color:#c0001a">Virhe: '+esc(e.message)+'</div>'; }
 }
 
@@ -804,21 +807,9 @@ window.deleteSeason = async (safeId) => {
   } catch(e){ showErr('err-coach','Poisto epäonnistui: '+e.message); }
 };
 
-window.clearAllHistory = async () => {
-  try {
-    for(const p of players){
-      const s=await getDocs(col('players',p.id,'kirjaukset'));
-      await Promise.all(s.docs.map(d=>deleteDoc(d.ref)));
-      await updateDoc(ref('players',p.id),{kerrat:0});
-    }
-    window.hideConfirm('clear-history-confirm');
-    showOk('ok-coach','✓ Kirjaushistoria tyhjennetty.'); await loadCoach();
-  } catch(e){ showErr('err-coach','Tyhjennys epäonnistui: '+e.message); }
-};
-
 // KÄYNNISTYS
 await loadPlayers();
-await loadSeasonLabel();
+await loadSettings();
 </script>
 </body>
 </html>
